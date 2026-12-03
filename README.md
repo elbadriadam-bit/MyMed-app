@@ -41,30 +41,54 @@ La conception du système repose sur une modélisation UML rigoureuse (disponibl
 
 ---
 
-## 📁 Architecture du Projet
+## 🏗️ Architecture du Projet (MVC Modulaire)
+
+L'application suit une architecture **MVC (Modèle - Vue - Contrôleur)** claire et maintenable, séparant strictement la base de données, la logique métier et l'interface utilisateur.
+
+### 1. Rôle des répertoires principaux
+
+| Dossier | Couche | Responsabilité |
+| :--- | :--- | :--- |
+| `config/` | **Configuration** | Connexion sécurisée à MySQL via PDO et paramètres globaux. |
+| `database/` | **Données (SQL)** | Script de création des tables, clés étrangères et données de test. |
+| `docs/` | **Documentation** | Cahier de cadrage fonctionnel et diagrammes UML. |
+| `public/` | **Point d'entrée** | Racine web publique (`index.php`), feuilles de style CSS, JS et images. |
+| `src/` | **Logique Métier** | Contrôleurs (traitement des requêtes), Modèles (requêtes SQL) et Helpers. |
+| `views/` | **Interface (UI)** | Templates HTML/PHP organisés par rôle (Patient, Médecin, Admin). |
+
+### 2. Arborescence détaillée
 
 ```text
 mymed/
+│
 ├── config/
-│   ├── database.php          # Connexion PDO sécurisée à MySQL
-│   └── config.example.php    # Modèle de configuration locale
+│   ├── database.php              # Connexion PDO sécurisée à MySQL
+│   └── config.example.php        # Modèle de configuration locale
+│
 ├── database/
-│   └── mymed.sql             # Script SQL complet + jeu de données de test
+│   └── mymed.sql                 # Schéma SQL complet + jeu de données de test
+│
 ├── docs/
-│   └── uml/                  # Cahier de cadrage et diagrammes UML
-├── public/
-│   ├── index.php             # Point d'entrée unique & routeur
+│   └── uml/                      # Cahier de cadrage et diagrammes UML
+│
+├── public/                       # Racine web accessible depuis le navigateur
+│   ├── index.php                 # Point d'entrée unique (Front Controller / Routeur)
 │   └── assets/
-│       ├── css/              # Design system médical (variables, composants)
-│       ├── js/               # Filtres dynamiques, géolocalisation & GPS
-│       └── img/              # Icônes, illustrations et avatars
+│       ├── css/                  # Design system médical (variables, composants)
+│       ├── js/                   # Filtres dynamiques, géolocalisation & GPS
+│       └── img/                  # Icônes, illustrations et avatars
+│
 ├── src/
-│   ├── Controllers/          # Auth, Patient, Medecin, Admin Controllers
-│   ├── Models/               # Modèles PDO (User, Consultation, Ordonnance...)
-│   └── Helpers/              # Sécurité (CSRF, Sessions, RBAC, Validation)
-└── views/
-    ├── layouts/              # Header, Sidebar, Footer réutilisables
-    ├── auth/                 # Pages de connexion et d'inscription
-    ├── patient/              # Recherche, réservation, suivi GPS, dossier médical
-    ├── medecin/              # Planning, demandes, ordonnances numériques
-    └── admin/                # Validation praticiens, litiges, statistiques
+│   ├── Controllers/              # AuthController, PatientController, MedecinController, AdminController
+│   ├── Models/                   # User, Medecin, Consultation, Paiement, Ordonnance, Avis
+│   └── Helpers/                  # Sécurité (CSRF, Sessions, RBAC, Validation)
+│
+├── views/
+│   ├── layouts/                  # Header, Sidebar et Footer réutilisables
+│   ├── auth/                     # Pages de connexion et d'inscription
+│   ├── patient/                  # Recherche, réservation, suivi GPS, dossier médical
+│   ├── medecin/                  # Planning, demandes, ordonnances numériques
+│   └── admin/                    # Validation praticiens, litiges, statistiques
+│
+├── .gitignore                    # Fichiers exclus du dépôt Git
+└── README.md                     # Documentation principale du projet
