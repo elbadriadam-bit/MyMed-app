@@ -1,0 +1,115 @@
+/* MyMed - feuille de style de base
+   (le design final est à reprendre par la partie front) */
+
+:root {
+    --bleu: #1d5fa8;
+    --bleu-fonce: #153f73;
+    --fond: #f3f6fa;
+    --bord: #d5dde8;
+    --texte: #1f2937;
+    --gris: #6b7280;
+    --vert: #1f7a4d;
+    --rouge: #b42318;
+    --orange: #b45309;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--texte);
+    background: var(--fond);
+}
+
+a { color: var(--bleu); }
+h1 { font-size: 1.6rem; margin: 1.2rem 0 .8rem; }
+h2 { font-size: 1.2rem; margin: 1.4rem 0 .6rem; }
+
+.conteneur { max-width: 1020px; margin: 0 auto; padding: 0 16px; }
+main.conteneur { padding-bottom: 40px; min-height: 70vh; }
+
+/* ---- en-tête ---- */
+.entete { background: var(--bleu-fonce); color: #fff; }
+.barre { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+.logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+.logo span { color: #7cc4ff; }
+.menu { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
+.menu a, .menu .lien { color: #fff; text-decoration: none; font-size: .93rem; }
+.menu a:hover, .menu .lien:hover { text-decoration: underline; }
+.form-menu { margin: 0; }
+.lien { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+.pastille { background: #e5484d; color: #fff; border-radius: 10px; padding: 0 6px; font-size: .75rem; }
+
+.pied { border-top: 1px solid var(--bord); padding: 14px 0; color: var(--gris); font-size: .85rem; background: #fff; }
+
+/* ---- blocs ---- */
+.carte { background: #fff; border: 1px solid var(--bord); border-radius: 6px; padding: 16px 18px; margin-bottom: 14px; }
+.carte h2:first-child, .carte h3:first-child { margin-top: 0; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.discret { color: var(--gris); font-size: .9rem; }
+.accueil { text-align: center; padding: 50px 0 20px; }
+.accueil h1 { font-size: 2.2rem; }
+.accueil p { max-width: 560px; margin: 0 auto 20px; color: var(--gris); }
+
+/* ---- messages ---- */
+.flash { padding: 10px 14px; border-radius: 5px; margin: 14px 0; border: 1px solid; }
+.flash.succes { background: #e7f6ee; border-color: #a9dcc0; color: #14532d; }
+.flash.erreur { background: #fdecea; border-color: #f2b8b5; color: #7a1d14; }
+.flash.info   { background: #e8f1fb; border-color: #b6d2ef; color: #17426f; }
+ul.erreurs { margin: 6px 0 0 18px; padding: 0; }
+
+/* ---- formulaires ---- */
+label { display: block; font-weight: 600; margin: 10px 0 3px; font-size: .9rem; }
+input[type=text], input[type=email], input[type=password], input[type=tel], input[type=date],
+input[type=time], input[type=number], input[type=file], select, textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--bord); border-radius: 4px; font: inherit; background: #fff;
+}
+textarea { min-height: 80px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #9cc3ee; border-color: var(--bleu); }
+.ligne { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 14px; }
+.case { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.case input { width: auto; }
+.choix-mode { display: flex; gap: 16px; margin: 4px 0; }
+
+/* ---- boutons ---- */
+.btn { display: inline-block; background: var(--bleu); color: #fff; border: 0; border-radius: 4px; padding: 8px 16px; font: inherit; cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--bleu-fonce); }
+.btn.sec { background: #fff; color: var(--bleu); border: 1px solid var(--bleu); }
+.btn.sec:hover { background: #eef4fb; }
+.btn.vert { background: var(--vert); }
+.btn.rouge { background: var(--rouge); }
+.btn.petit { padding: 4px 10px; font-size: .85rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.actions form { margin: 0; }
+
+/* ---- badges ---- */
+.badge { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: .8rem; border: 1px solid; }
+.badge.ok { background: #e7f6ee; color: var(--vert); border-color: #a9dcc0; }
+.badge.ko { background: #fdecea; color: var(--rouge); border-color: #f2b8b5; }
+.badge.attente { background: #fff4e0; color: var(--orange); border-color: #f0cf9a; }
+.badge.neutre { background: #eef0f3; color: var(--gris); border-color: var(--bord); }
+
+/* ---- tableaux ---- */
+table.liste { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--bord); }
+table.liste th, table.liste td { padding: 8px 10px; border-bottom: 1px solid var(--bord); text-align: left; vertical-align: top; }
+table.liste th { background: #eaf0f7; font-size: .85rem; }
+
+/* ---- médecins / créneaux ---- */
+.medecin { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.medecin h3 { margin: 0 0 2px; }
+.etoiles { color: #d99a00; }
+.liste-creneaux { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.creneau { border: 1px solid var(--bord); border-radius: 4px; padding: 6px 10px; background: #fff; cursor: pointer; font-weight: 400; margin: 0; }
+.creneau input { width: auto; margin-right: 6px; }
+.creneau:has(input:checked) { border-color: var(--bleu); background: #eaf2fc; }
+.notif { border-left: 3px solid var(--bord); padding: 6px 12px; margin-bottom: 8px; background: #fff; }
+.notif.nouveau { border-left-color: var(--bleu); background: #eef4fb; }
+.chiffre { font-size: 1.8rem; font-weight: 700; color: var(--bleu-fonce); }
+
+@media (max-width: 600px) {
+    .accueil h1 { font-size: 1.7rem; }
+    table.liste { font-size: .85rem; }
+}
